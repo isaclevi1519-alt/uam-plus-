@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100719">
+<meta name="description" content="UAM+ - séries, filmes, tutoriais, participantes e experiências interativas.">
+<title>UAM+ | Uma Aventura Milagrosa</title>
+<style>
+:root{
+  --bg:#090610;--bg2:#12091d;--panel:#1a1025;--panel2:#241333;
+  --purple:#b65cff;--violet:#7929c8;--pink:#ed69d2;--gold:#f2d18a;
+  --text:#fffaff;--muted:#c5b6d1;--line:#4b3062;--success:#65d6a2;
+  --shadow:0 18px 55px #0008;--radius:22px;--accent:var(--purple)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+background:radial-gradient(ellipse at 50% -20%,#51206c 0,#1a0d29 33%,var(--bg) 72%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+background-image:radial-gradient(#f2d18a 1px,transparent 1px),radial-gradient(#d18aff 1px,transparent 1px);
+background-size:61px 61px,103px 103px;background-position:0 0,32px 47px}
+body.light{--bg:#f5effb;--bg2:#eee1f8;--panel:#fffaff;--panel2:#f2e6fa;--text:#24132e;--muted:#6e5a7b;--line:#d8bce9;
+background:linear-gradient(145deg,#fff8ff,#ead8f7 65%,#f8efff)}
+body.light .topbar{background:#fff9fff0}
+body.light .nav button,body.light .icon-btn{color:#382344}
+body.light .search,body.light .field{background:#fff;color:#281735}
+body.light .card,body.light .panel,body.light .season{background:#fff8ff;color:#24132e}
+body.light .card-info p,body.light .sub{color:#6e5a7b}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:15px;padding:11px clamp(12px,3vw,42px);
+background:#0b0712ed;backdrop-filter:blur(18px);border-bottom:1px solid #694285;box-shadow:0 7px 28px #0005}
+.brand{display:flex;align-items:center;gap:9px;white-space:nowrap;color:var(--text);text-decoration:none}
+.brand-mark{font-size:34px;filter:drop-shadow(0 0 12px #c05cff)}
+.brand strong{font-size:clamp(19px,2vw,25px);letter-spacing:1.5px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.nav{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.nav button,.icon-btn{border:0;background:transparent;color:#f7edff;padding:10px 12px;border-radius:22px;white-space:nowrap}
+.nav button:hover,.nav button.active{background:#46245d;color:#ffe2ff;box-shadow:inset 0 0 0 1px #8952a7}
+.search{display:flex;align-items:center;gap:8px;background:#21132d;border:1px solid #70478a;border-radius:30px;padding:0 13px;min-width:185px}
+.search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:10px 0}
+.search input::placeholder{color:#bda8ca}
+main{max-width:1500px;margin:auto;padding:25px clamp(13px,3vw,44px) 80px}
+.page{display:none;animation:fade .28s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+h1,h2,h3,h4,p{margin-top:0}
+h1,h2,h3{letter-spacing:-.35px}
+.muted,.sub{color:var(--muted)}
+.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--gold);font-weight:850;text-transform:uppercase}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}
+.section-head h2{margin:0;font-size:clamp(21px,3vw,30px)}
+.section-head small{color:var(--muted)}
+.hero{min-height:410px;border:1px solid #8853a5;border-radius:28px;overflow:hidden;position:relative;display:flex;align-items:end;padding:clamp(22px,5vw,58px);
+background:linear-gradient(90deg,#0a0615f2 0%,#160a25c9 48%,#160a2522 100%),url('assets/portador_borboleta.png') center 35%/cover,radial-gradient(circle at 80% 30%,#71399a,#160c20 65%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090510b8,transparent 70%);pointer-events:none}
+.hero:after{content:"🦋  ✨  🐞";position:absolute;right:24px;top:20px;font-size:25px;opacity:.9;filter:drop-shadow(0 0 9px #c66aff)}
+.hero-copy{max-width:650px;position:relative;z-index:1}
+.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:12px 0}
+.hero p{color:#eee0f5;line-height:1.65;max-width:580px}
+.btn{border:1px solid transparent;border-radius:25px;background:linear-gradient(105deg,#8e35d2,#d15bfa);color:white;padding:12px 19px;font-weight:800;box-shadow:0 8px 25px #a23ad044;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:linear-gradient(110deg,#352044,#52316a);border-color:#8655a2;box-shadow:none}
+.btn.gold{background:linear-gradient(110deg,#9e7130,#f1d28d);color:#24152a}
+.btn.ghost{background:transparent;border-color:var(--line);box-shadow:none;color:var(--text)}
+.btn.danger{background:#7f253e}
+.btn.small{padding:8px 13px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:16px}
+.card{min-width:0;background:linear-gradient(155deg,#251632,#120d1b);border:1px solid #4b3062;border-radius:17px;overflow:hidden;cursor:pointer;transition:.22s;box-shadow:0 10px 26px #0003}
+.card:hover{transform:translateY(-5px);border-color:#bd69ed;box-shadow:0 15px 32px #0006,0 0 18px #a64de822}
+.poster{height:220px;background:radial-gradient(circle at 50% 35%,#713a91,#171020 75%);display:grid;place-items:center;overflow:hidden;position:relative}
+.poster img{width:100%;height:100%;object-fit:cover}
+.poster .fallback{font-size:57px;filter:drop-shadow(0 0 14px #c45cff)}
+.card-info{padding:12px 13px 14px}
+.card-info h3{font-size:15px;margin:0 0 6px}
+.card-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.45}
+.card-actions{display:flex;gap:6px;padding:0 12px 12px}
+.card-actions button{flex:1}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.field{background:#17101f;color:white;border:1px solid #634778;border-radius:12px;padding:11px 13px;min-width:0}
+.field::placeholder{color:#aa98b6}
+.empty,.notice{padding:20px;border:1px dashed #79528d;border-radius:16px;color:var(--muted);background:#1a1024}
+.notice strong{color:var(--gold)}
+.panel{background:linear-gradient(155deg,#21152d,#130e1a);border:1px solid var(--line);border-radius:21px;padding:20px;box-shadow:0 12px 35px #0002}
+.detail-hero{display:grid;grid-template-columns:minmax(155px,280px) 1fr;gap:25px;align-items:center;margin-top:20px}
+.detail-poster{width:100%;max-height:390px;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.detail-copy h1{font-size:clamp(26px,4vw,42px);margin:9px 0}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.pill{border:1px solid #79518e;background:#2b193a;color:#f5ddff;padding:6px 10px;border-radius:30px;font-size:11px}
+.season{background:#1b1224;border:1px solid var(--line);border-radius:17px;padding:17px;margin:15px 0}
+.episode{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #493256}
+.episode button{border:0;border-radius:20px;background:#9b43d1;color:white;padding:9px 15px}
+.profile-layout{display:grid;grid-template-columns:290px 1fr;gap:20px}
+.avatar{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9b43d1,#e05bd8);font-size:42px;margin-bottom:13px;border:2px solid #f0cbff;box-shadow:0 0 28px #b34eea66}
+.profile-menu button{display:block;width:100%;text-align:left;margin:7px 0}
+.settings-row{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid #493256}
+.settings-row:last-child{border:0}
+.settings-row .field{max-width:260px;width:55%}
+.avatar-options,.color-options{display:flex;gap:9px;flex-wrap:wrap}
+.avatar-choice,.color-choice{width:48px;height:48px;border-radius:50%;border:2px solid transparent;background:#39234b;font-size:24px}
+.avatar-choice.selected,.color-choice.selected{border-color:var(--gold);box-shadow:0 0 0 3px #e7c87933}
+.color-choice{width:36px;height:36px}
+.player-wrap{max-width:1000px;margin:auto}
+.video-shell{background:#000;border-radius:19px;overflow:hidden;border:1px solid #70478a;box-shadow:var(--shadow)}
+.video-shell video{width:100%;max-height:67vh;display:block;background:#000}
+.player-tools{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.player-tools .field{max-width:180px}
+.project-page{background:#070707;color:#fff;border:1px solid #4b4b4b;border-radius:23px;padding:clamp(16px,3vw,28px);min-height:60vh}
+.project-page .card{background:#111;border-color:#444;color:white}
+.project-page .poster{background:linear-gradient(145deg,#333,#090909);filter:grayscale(1)}
+.project-page .card-info p{color:#bbb}
+.status{display:inline-block;border:1px solid #777;border-radius:20px;padding:5px 9px;font-size:11px;margin-top:8px;color:#eee}
+.status.ready{background:#eee;color:#111}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-grid .wide{grid-column:1/-1}
+.footer{text-align:center;color:#a99ab4;padding:30px;border-top:1px solid #382744}
+.kwami-deco{position:fixed;bottom:13px;right:14px;z-index:4;pointer-events:none;opacity:.8;font-size:25px;text-shadow:0 0 15px #b85af1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#281638;border:1px solid #9860b6;color:white;padding:12px 18px;border-radius:24px;z-index:100;box-shadow:0 8px 30px #0009;display:none;max-width:90vw;text-align:center}
+.toast.show{display:block}
+.modal-backdrop{position:fixed;inset:0;background:#05020acc;z-index:90;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#1c1128;border:1px solid #8855a5;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-close{border:0;background:#3a244d;color:white;border-radius:50%;width:36px;height:36px;font-size:20px}
+.house-card{max-width:780px;margin:18px auto;background:linear-gradient(145deg,#271537,#100b18);border:1px solid #8c51a8;border-radius:25px;padding:22px;text-align:center;box-shadow:0 18px 45px #0005}
+.house-photo{width:min(100%,420px);height:360px;object-fit:cover;border-radius:18px;border:1px solid #8753a0;background:#21132d}
+.house-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.house-options button{min-height:48px}
+.scoreline{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--gold);font-weight:800;margin:12px}
+.member-grid .poster{height:190px}
+.badge-label{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:850}
+.hidden{display:none!important}
+@media(max-width:1000px){.topbar{flex-wrap:wrap}.brand{flex:1}.nav{order:3;flex-basis:100%;justify-content:flex-start;overflow:auto;flex-wrap:nowrap}.search{min-width:160px}.profile-layout{grid-template-columns:1fr}}
+@media(max-width:600px){
+ main{padding-top:15px}.hero{min-height:430px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .poster{height:185px}.detail-hero{grid-template-columns:112px 1fr;gap:13px}.detail-copy h1{font-size:23px}
+ .panel{padding:15px}.search{order:2;flex-basis:100%}.admin-grid{grid-template-columns:1fr}.admin-grid .wide{grid-column:auto}
+ .nav button{padding:9px 10px;font-size:12px}.settings-row{align-items:flex-start;flex-direction:column}.settings-row .field{width:100%;max-width:none}
+ .house-options{grid-template-columns:1fr}.house-photo{height:300px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" onclick="showPage('home');return false">
+    <span class="brand-mark">🦋</span><span><strong>UAM+</strong><small>UNIVERSO DE HISTÓRIAS</small></span>
+  </a>
+  <nav class="nav" aria-label="Navegação principal">
+    <button class="active" data-page="home" onclick="showPage('home')">⌂ Início</button>
+    <button data-page="catalog" onclick="showPage('catalog')">▤ Séries</button>
+    <button data-page="tutorials" onclick="showPage('tutorials')">▣ Tutoriais</button>
+    <button data-page="participants" onclick="showPage('participants')">♟ Participantes</button>
+    <button data-page="spoilers" onclick="showPage('spoilers')">▧ Spoiler dos EPS</button>
+    <button data-page="house" onclick="showPage('house')">✦ Quem é da House?</button>
+    <button data-page="projects" onclick="showPage('projects')">◈ Próximos projetos</button>
+    <button data-page="profile" onclick="showPage('profile')">● Perfil</button>
+  </nav>
+  <label class="search">⌕ <input id="searchInput" placeholder="Buscar títulos..." oninput="searchTitles(this.value)" aria-label="Buscar títulos"></label>
+</header>
+
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">BEM-VINDO AO UAM+ ORIGINAL</div>
+      <h1>Uma Aventura Milagrosa</h1>
+      <p>Magia, mistério, aventura e novos heróis. Entre em um universo cheio de surpresas e descubra histórias extraordinárias em Paris.</p>
+      <button class="btn" onclick="openSeries('uma-aventura-milagrosa')">▶ Conhecer a série</button>
+      <button class="btn secondary" onclick="showPage('catalog')">Explorar catálogo</button>
+    </div>
+  </div>
+  <div class="section-head"><h2>Novidades</h2><small>Descubra o que chegou</small></div><div class="grid" id="homeNew"></div>
+  <div class="section-head"><h2>Em alta</h2><small>Do universo UAM+</small></div><div class="grid" id="homeHot"></div>
+  <div class="section-head"><h2>Continuar assistindo</h2><small>Retome de onde parou</small></div><div class="grid" id="continueGrid"></div>
+  <div class="section-head"><h2>Minha lista</h2><small>Seus favoritos em um só lugar</small></div><div class="grid" id="homeFavorites"></div>
+  <div class="section-head"><h2>Explore os catálogos</h2></div><div class="grid" id="quickLinks"></div>
+</section>
+
+<section id="catalog" class="page">
+  <div class="section-head"><h2>Séries, filmes e especiais</h2><small>Catálogo principal</small></div>
+  <div class="toolbar">
+    <input class="field" id="catalogSearch" placeholder="Buscar no catálogo..." oninput="filterCatalog()">
+    <select class="field" id="genreFilter" onchange="filterCatalog()"><option value="">Todos os gêneros</option><option>Aventura</option><option>Fantasia</option><option>Ação</option><option>Mistério</option><option>Comédia</option><option>Drama</option><option>Animação</option></select>
+    <select class="field" id="yearFilter" onchange="filterCatalog()"><option value="">Todos os anos</option></select>
+  </div>
+  <div class="grid" id="catalogGrid"></div>
+</section>
+
+<section id="details" class="page">
+  <button class="btn ghost" onclick="showPage('catalog')">← Voltar ao catálogo</button>
+  <div id="detailsContent" style="margin-top:20px"></div>
+</section>
+
+<section id="tutorials" class="page">
+  <div class="section-head"><h2>Tutoriais</h2><small>Criação, imagens, cenas e produção</small></div>
+  <p class="sub">Vídeos e materiais sobre criação, edição, personagens e bastidores.</p>
+  <div class="grid" id="tutorialGrid"></div>
+</section>
+
+<section id="participants" class="page">
+  <div class="section-head"><h2>Participantes</h2><small>Conheça quem faz parte do projeto</small></div>
+  <p class="sub">Galeria dos participantes da produção. Os cadastros e fotografias são adicionados pela administração.</p>
+  <div class="grid member-grid" id="participantGrid"></div>
+</section>
+
+<section id="spoilers" class="page">
+  <div class="section-head"><h2>Spoiler dos EPS</h2><small>Prévias e imagens promocionais</small></div>
+  <p class="sub">Galeria organizada por episódio. Esta seção é para visualizar imagens, não para reproduzir episódios.</p>
+  <div class="grid" id="spoilerGrid"></div>
+</section>
+
+<section id="house" class="page">
+  <div class="section-head"><h2>Quem é da House?</h2><small>Um desafio de adivinhação com os membros da House</small></div>
+  <div class="notice"><strong>Como funciona:</strong> observe a foto, escolha ou digite quem você acha que é e confira se acertou. Este jogo é sobre os membros da House, não sobre os personagens da série.</div>
+  <div class="house-card">
+    <div class="badge-label">DESAFIO UAM+ • HOUSE EDITION</div>
+    <h2>Você conhece a House?</h2>
+    <p class="sub">Será que você reconhece todo mundo?</p>
+    <div id="houseGame">
+      <div class="empty">As fotos dos membros ainda não foram cadastradas. Quando a administração adicionar os participantes, o desafio aparecerá aqui.</div>
+    </div>
+    <div class="scoreline"><span>Acertos: <b id="houseScore">0</b></span><span>Rodada: <b id="houseRound">0</b></span></div>
+    <button class="btn secondary" onclick="startHouseGame()">Começar / embaralhar</button>
+  </div>
+  <div class="section-head"><h2>Membros cadastrados</h2><small>As respostas ficam ocultas durante o desafio</small></div>
+  <div class="grid member-grid" id="houseMemberGrid"></div>
+</section>
+
+<section id="projects" class="page">
+  <div class="project-page">
+    <div class="section-head"><h2>Próximos projetos</h2><small>Universos que vêm por aí</small></div>
+    <p style="color:#bbb">Projetos atuais e futuros</p>
+    <div class="grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<section id="favorites" class="page"><div class="section-head"><h2>Minha lista</h2><small>Seus títulos favoritos</small></div><div class="grid" id="favoritesGrid"></div></section>
+<section id="history" class="page"><div class="section-head"><h2>Histórico</h2><small>O que você assistiu recentemente</small></div><div class="grid" id="historyGrid"></div></section>
+<section id="continue" class="page"><div class="section-head"><h2>Continuar assistindo</h2><small>Retome sua reprodução</small></div><div class="grid" id="continuePageGrid"></div></section>
+
+<section id="profile" class="page">
+  <div class="section-head"><h2>Meu perfil</h2><small>Seu espaço, do seu jeito</small></div>
+  <div class="profile-layout">
+    <aside class="panel">
+      <div class="avatar" id="profileAvatar">🦋</div><h2 id="profileName">Meu perfil</h2>
+      <p class="sub" id="accountStatus">Perfil salvo neste dispositivo</p>
+      <div class="profile-menu">
+        <button class="btn secondary" onclick="showPage('favorites')">★ Minha lista</button>
+        <button class="btn secondary" onclick="showPage('history')">◷ Histórico</button>
+        <button class="btn secondary" onclick="showPage('continue')">▶ Continuar assistindo</button>
+        <button class="btn secondary" onclick="showPage('house')">✦ Desafio da House</button>
+      </div>
+      <hr style="border-color:#493256;margin:20px 0">
+      <button class="btn" onclick="signInGoogle()">Entrar com Google</button>
+      <button class="btn ghost" style="margin-top:8px" onclick="signOutUser()">Sair da conta</button>
+    </aside>
+    <div class="panel">
+      <h2>Personalização de perfil</h2>
+      <p class="sub">Escolha um nome, um avatar e um símbolo para representar seu perfil. Você pode mudar quando quiser.</p>
+      <div class="settings-row"><b>Nome do perfil</b><input id="nameInput" class="field" maxlength="28" placeholder="Como quer ser chamado?" onchange="saveProfile()"></div>
+      <div class="settings-row"><b>Avatar</b><div class="avatar-options" id="avatarOptions"></div></div>
+      <div class="settings-row"><b>Símbolo / Miraculous favorito</b><select id="miraculousInput" class="field" onchange="saveProfile()"><option>Joaninha</option><option>Gato preto</option><option>Borboleta</option><option>Raposa</option><option>Abelha</option><option>Pavão</option><option>Dragão</option><option>Coelho</option><option>Panda</option><option>Outro</option></select></div>
+      <div class="settings-row"><b>Cor de destaque</b><div class="color-options" id="colorOptions"></div></div>
+      <div class="settings-row"><b>Tema</b><select id="themeInput" class="field" onchange="setTheme(this.value)"><option value="dark">Escuro mágico</option><option value="light">Claro luxuoso</option></select></div>
+      <div class="settings-row"><b>Idioma</b><select id="languageInput" class="field" onchange="toast('Idioma selecionado. Traduções adicionais serão ativadas em uma atualização futura.')"><option>Português (Brasil)</option><option>English</option><option>Français</option><option>Español</option></select></div>
+      <div class="settings-row"><b>Controle parental</b><button class="btn ghost" onclick="setPin()">Configurar PIN</button></div>
+      <div class="settings-row"><b>Dados locais</b><button class="btn ghost" onclick="exportData()">Exportar meus dados</button></div>
+      <div class="settings-row"><b>Limpar histórico</b><button class="btn ghost" onclick="clearHistory()">Limpar</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="watch" class="page">
+  <div class="player-wrap">
+    <button class="btn ghost" onclick="backToDetails()">← Voltar</button>
+    <h2 id="videoTitle" style="margin-top:18px">Player UAM+</h2>
+    <div class="video-shell"><video id="videoPlayer" controls playsinline preload="metadata"></video></div>
+    <p class="sub" id="videoMessage">Selecione um episódio para começar.</p>
+    <div class="player-tools">
+      <select class="field" id="speedSelect" onchange="changeSpeed(this.value)"><option value="1">Velocidade 1x</option><option value=".75">0,75x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="2">2x</option></select>
+      <button class="btn secondary small" onclick="skip(-10)">↶ 10s</button>
+      <button class="btn secondary small" onclick="skip(10)">10s ↷</button>
+      <button class="btn secondary small" onclick="pip()">Picture-in-Picture</button>
+      <button class="btn secondary small" onclick="toggleLock()">Bloquear controles</button>
+      <button class="btn secondary small" onclick="nextEpisode()">Próximo episódio</button>
+    </div>
+    <div class="panel"><b>Recursos do player</b><p class="sub">A qualidade, faixas de áudio e legendas disponíveis dependem do arquivo de vídeo e das faixas que forem cadastradas. Reprodução em segundo plano e Picture-in-Picture dependem do navegador e do dispositivo.</p>
+      <div class="toolbar"><label class="sub">Legendas personalizadas <input type="file" id="subtitleFile" accept=".vtt,.srt" class="field" onchange="loadSubtitle(this)"></label><label class="sub">Pular abertura (segundos) <input id="introSeconds" class="field" type="number" min="0" value="0" style="width:100px"></label><button class="btn secondary small" onclick="skipIntro()">Pular abertura</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="admin" class="page">
+  <div class="section-head"><h2>Painel de administração</h2><small>Área restrita de gerenciamento</small></div>
+  <div id="adminGate" class="notice">A administração exige login e UID autorizado. Configure seu UID na constante <code>ADMIN_UIDS</code> no final deste arquivo e as regras de segurança do Firebase antes de publicar.</div>
+  <div id="adminContent" class="hidden">
+    <div class="panel">
+      <h3>Adicionar conteúdo ao catálogo</h3>
+      <div class="admin-grid">
+        <select id="adminType" class="field"><option value="series">Série / filme / especial</option><option value="tutorials">Tutorial</option><option value="participants">Participante da produção</option><option value="spoilers">Imagem de episódio</option><option value="house">Membro da House (jogo)</option></select>
+        <input id="adminTitle" class="field" placeholder="Nome ou título">
+        <input id="adminImage" class="field" placeholder="URL da imagem (https://...)">
+        <input id="adminDescription" class="field" placeholder="Descrição / gênero / dica">
+        <input id="adminVideo" class="field" placeholder="URL do vídeo (opcional)">
+        <input id="adminYear" class="field" placeholder="Ano / episódio (opcional)">
+        <input id="adminAnswer" class="field" placeholder="Resposta correta (para jogo da House)">
+        <input id="adminOptions" class="field" placeholder="Opções separadas por vírgula (opcional)">
+      </div>
+      <button class="btn" style="margin-top:12px" onclick="addAdminItem()">Adicionar</button>
+    </div>
+    <div class="panel" style="margin-top:16px"><h3>Gerenciar conteúdo</h3><div id="adminItems"></div></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><strong>UAM+ 🦋</strong><p>Uma Aventura Milagrosa</p><small>Magia • Mistério • Histórias • Comunidade</small></footer>
+<div class="kwami-deco" aria-hidden="true">🦋 ✨ 🐞</div>
+<div class="toast" id="toastBox" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Visualização</h2><button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button></div><div id="modalBody"></div></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+/* CONFIGURAÇÃO: mantenha os dados do seu projeto Firebase. */
+const firebaseConfig = {
+  apiKey: "AIzaSyDhQrg_NofWqyNPKkJfOHwmVwSXgjubvWk",
+  authDomain: "uam-plus-f4519.firebaseapp.com",
+  projectId: "uam-plus-f4519",
+  storageBucket: "uam-plus-f4519.firebasestorage.app",
+  messagingSenderId: "617099307712",
+  appId: "1:617099307712:web:4d99dc73c6cb91f89f1b25",
+  measurementId: "G-0LP7M7E9EE"
+};
+/* IMPORTANTE: adicione aqui o UID exato da conta administradora. */
+const ADMIN_UIDS = [];
+
+let app=null, db=null, auth=null, currentUser=null, firebaseReady=false;
+try {
+  app=initializeApp(firebaseConfig);
+  db=getFirestore(app);
+  auth=getAuth(app);
+  firebaseReady=true;
+} catch(err) {
+  console.warn("Firebase não inicializado. O modo local continuará disponível.",err);
+}
+
+const $ = id => document.getElementById(id);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const read = (key, fallback=[]) => { try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); } catch { return fallback; } };
+const write = (key,value) => localStorage.setItem(key,JSON.stringify(value));
+const uid = () => "u" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const defaultSeries = [
+ {id:"uma-aventura-milagrosa",titulo:"Uma Aventura Milagrosa",nome:"Uma Aventura Milagrosa",categoria:"Aventura • Fantasia • Ação • Mistério • Comédia",descricao:"Uma aventura cheia de magia, mistérios e heróis em Paris.",imagem:"assets/elenco_herois.png",ano:"2026",tipo:"Série",classificacao:"Livre",duracao:"26 min por episódio",temporadas:[],destaque:true}
+];
+const localCatalog = () => read("uam_series",defaultSeries);
+let series = localCatalog();
+let tutorials = read("uam_tutorials",[]);
+let participants = read("uam_participants",[]);
+let spoilers = read("uam_spoilers",[]);
+let houseMembers = read("uam_house_members",[]);
+let currentSeries=null,currentEpisode=null,locked=false,houseCurrent=null,houseScore=0,houseRound=0;
+let profile = read("uam_profile",{name:"Meu perfil",avatar:"🦋",miraculous:"Joaninha",accent:"#b65cff",theme:"dark"});
+let favorites = read("uam_favorites",[]);
+let history = read("uam_history",[]);
+let progress = read("uam_progress",{});
+let localPin = read("uam_parent_pin",null);
+
+function toast(message){$("toastBox").textContent=message;$("toastBox").classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>$("toastBox").classList.remove("show"),3000)}
+window.toast=toast;
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));
+ $(id)?.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(btn=>btn.classList.toggle("active",btn.dataset.page===id));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="favorites")paintFavorites();
+ if(id==="history")paintHistory();
+ if(id==="continue")paintContinue();
+ if(id==="admin")paintAdmin();
+ if(id==="house")paintHouseMembers();
+ if(id==="profile")paintProfile();
+}
+window.showPage=showPage;
+
+function poster(item,emoji="🦋"){
+ const src=item.imagem||item.image||"";
+ if(src) return `<img src="${safe(src)}" alt="${safe(item.titulo||item.nome||"Imagem")}" loading="lazy" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>${emoji}</span>')">`;
+ return `<span class="fallback">${emoji}</span>`;
+}
+function card(item,action,emoji="🦋",sub=""){
+ const title=item.titulo||item.nome||"Sem título";
+ return `<article class="card" tabindex="0" role="button" onclick="${action}" onkeydown="if(event.key==='Enter'){${action}}"><div class="poster">${poster(item,emoji)}</div><div class="card-info"><h3>${safe(title)}</h3><p>${safe(sub||item.categoria||item.descricao||"UAM+")}</p></div></article>`;
+}
+function favoriteButton(item){
+ const id=String(item.id);
+ const active=favorites.includes(id);
+ return `<button class="btn ${active?"gold":"ghost"} small" onclick="event.stopPropagation();toggleFavorite('${safe(id)}')">${active?"★ Na minha lista":"☆ Favoritar"}</button>`;
+}
+function paintCatalog(){
+ const term=($("catalogSearch")?.value||"").toLowerCase();
+ const genre=$("genreFilter")?.value||"";
+ const year=$("yearFilter")?.value||"";
+ const filtered=series.filter(s=>{
+  const text=[s.titulo,s.nome,s.categoria,s.descricao].join(" ").toLowerCase();
+  return (!term||text.includes(term))&&(!genre||String(s.categoria||"").toLowerCase().includes(genre.toLowerCase()))&&(!year||String(s.ano||"")===year);
+ });
+ $("catalogGrid").innerHTML=filtered.map(s=>card(s,`openSeries('${safe(s.id)}')`)).join("")||'<p class="empty">Nenhum título encontrado. Tente outro filtro.</p>';
+}
+window.filterCatalog=paintCatalog;
+function fillYears(){
+ const years=[...new Set(series.map(s=>String(s.ano||"")).filter(Boolean))].sort().reverse();
+ $("yearFilter").innerHTML='<option value="">Todos os anos</option>'+years.map(y=>`<option>${safe(y)}</option>`).join("");
+}
+function paintHome(){
+ const featured=series.filter(s=>s.destaque||s.id==="uma-aventura-milagrosa");
+ const recent=series.slice().reverse().slice(0,6);
+ $("homeNew").innerHTML=(recent.length?recent:series).map(s=>card(s,`openSeries('${safe(s.id)}')`)).join("")||'<p class="empty">Novidades serão adicionadas em breve.</p>';
+ $("homeHot").innerHTML=(featured.length?featured:series.slice(0,5)).map(s=>card(s,`openSeries('${safe(s.id)}')`)).join("")||'<p class="empty">Em breve.</p>';
+ paintContinue();
+ paintHomeFavorites();
+ $("quickLinks").innerHTML=[
+  {titulo:"Séries e filmes",descricao:"Catálogo principal",ico:"🎬",page:"catalog"},
+  {titulo:"Tutoriais",descricao:"Aprenda e descubra",ico:"🎞️",page:"tutorials"},
+  {titulo:"Participantes",descricao:"Conheça a equipe",ico:"👥",page:"participants"},
+  {titulo:"Spoiler dos EPS",descricao:"Prévias dos episódios",ico:"📸",page:"spoilers"},
+  {titulo:"Quem é da House?",descricao:"Desafio de adivinhação",ico:"✦",page:"house"},
+  {titulo:"Minha lista",descricao:"Seus favoritos",ico:"⭐",page:"favorites"}
+ ].map(x=>`<article class="card" onclick="showPage('${x.page}')"><div class="poster"><span class="fallback">${x.ico}</span></div><div class="card-info"><h3>${x.titulo}</h3><p>${x.descricao}</p></div></article>`).join("");
+}
+function paintHomeFavorites(){
+ const items=series.filter(s=>favorites.includes(String(s.id)));
+ $("homeFavorites").innerHTML=items.map(s=>card(s,`openSeries('${safe(s.id)}')`)).join("")||'<p class="empty">Sua lista ainda está vazia. Use ☆ Favoritar em um título.</p>';
+}
+function paintTutorials(){
+ $("tutorialGrid").innerHTML=tutorials.map(t=>card(t,`openMedia('${safe(t.id)}','tutorials')`,"🎬")).join("")||'<p class="empty">Nenhum tutorial cadastrado ainda.</p>';
+}
+function paintParticipants(){
+ $("participantGrid").innerHTML=participants.map(p=>card(p,`openMedia('${safe(p.id)}','participants')`,"👤",p.descricao||"Participante")).join("")||'<p class="empty">As fotografias dos participantes aparecerão aqui quando forem cadastradas.</p>';
+}
+function paintSpoilers(){
+ $("spoilerGrid").innerHTML=spoilers.map(s=>card(s,`openImage('${safe(s.id)}')`,"📸",s.episodio||s.descricao||"Prévia")).join("")||'<p class="empty">Nenhuma imagem de episódio cadastrada ainda.</p>';
+}
+function paintProjects(){
+ const projects=["Jogos PS5","Harry Potter","Stranger Things","Diários de um Vampiro","Demon Slayer","Toy Story","Divertida Mente","Minions","Monster High","Jovens Titãs","Wandinha"];
+ $("projectsGrid").innerHTML=projects.map(name=>`<article class="card"><div class="poster"><span class="fallback">✧</span></div><div class="card-info"><h3>${safe(name)}</h3><p>Projeto futuro</p><span class="status">Em breve</span></div></article>`).join("");
+}
+function openSeries(id){
+ currentSeries=series.find(s=>String(s.id)===String(id));
+ if(!currentSeries){toast("Título não encontrado.");return}
+ const s=currentSeries, seasons=Array.isArray(s.temporadas)?s.temporadas:[];
+ const episodes=seasons.map((season,index)=>{
+  const eps=Array.isArray(season.episodios)?season.episodios:[];
+  return `<div class="season"><h3>${safe(season.nome||`Temporada ${index+1}`)}</h3>${eps.map((ep,i)=>`<div class="episode"><div><b>${safe(ep.titulo||`Episódio ${i+1}`)}</b><div class="sub">${safe(ep.descricao||"")}</div></div><button onclick="playEpisode('${safe(s.id)}',${index},${i})">▶ Assistir</button></div>`).join("")||'<p class="sub">Episódios em breve.</p>'}</div>`;
+ }).join("");
+ $("detailsContent").innerHTML=`
+ <div class="detail-hero"><img class="detail-poster" src="${safe(s.imagem||"")}" onerror="this.style.display='none'" alt="${safe(s.titulo)}">
+ <div class="detail-copy"><div class="eyebrow">${safe(s.tipo||"UAM+ ORIGINAL")}</div><h1>${safe(s.titulo||s.nome)}</h1>
+ <div class="pills"><span class="pill">${safe(s.ano||"Ano não informado")}</span><span class="pill">${safe(s.classificacao||"Classificação não informada")}</span><span class="pill">${safe(s.duracao||"Duração variável")}</span></div>
+ <p class="sub">${safe(s.categoria||"")}</p><p>${safe(s.descricao||"Sinopse em breve.")}</p>
+ <button class="btn" onclick="playFirstEpisode()">▶ Assistir</button> ${favoriteButton(s)}
+ </div></div><div class="section-head"><h2>Temporadas e episódios</h2></div>${episodes||'<div class="empty">Ainda não há episódios cadastrados. A administração poderá adicioná-los.</div>'}
+ <div class="section-head"><h2>Títulos semelhantes</h2></div><div class="grid">${series.filter(x=>x.id!==s.id).slice(0,4).map(x=>card(x,`openSeries('${safe(x.id)}')`)).join("")||'<p class="sub">Novos títulos aparecerão aqui.</p>'}</div>`;
+ showPage("details");
+}
+window.openSeries=openSeries;
+function openMedia(id,type){
+ const list=type==="tutorials"?tutorials:participants;
+ const item=list.find(x=>String(x.id)===String(id));if(!item)return;
+ $("modalTitle").textContent=item.titulo||item.nome||"Detalhes";
+ $("modalBody").innerHTML=`${item.imagem?`<img src="${safe(item.imagem)}" style="width:100%;max-height:330px;object-fit:cover;border-radius:14px">`:""}<p style="margin-top:15px">${safe(item.descricao||"")}</p>${item.video?`<button class="btn" onclick="playExternal('${safe(item.video)}','${safe(item.titulo||item.nome)}')">▶ Reproduzir vídeo</button>`:""}`;
+ openModal();
+}
+window.openMedia=openMedia;
+function openImage(id){
+ const item=spoilers.find(x=>String(x.id)===String(id));if(!item)return;
+ $("modalTitle").textContent=item.titulo||"Imagem do episódio";
+ $("modalBody").innerHTML=`<img src="${safe(item.imagem)}" style="width:100%;border-radius:14px" alt="${safe(item.titulo||"Imagem")}"><p style="margin-top:12px">${safe(item.descricao||"")}</p>`;
+ openModal();
+}
+window.openImage=openImage;
+function openModal(){$("modalBackdrop").classList.add("open")}
+function closeModal(){$("modalBackdrop").classList.remove("open")}
+window.closeModal=closeModal;
+function playFirstEpisode(){
+ const s=currentSeries;if(!s)return;
+ for(let si=0;si<(s.temporadas||[]).length;si++){
+  const eps=s.temporadas[si].episodios||[];
+  if(eps.length){playEpisode(s.id,si,0);return}
+ }
+ toast("Ainda não há vídeo cadastrado para este título.");
+}
+window.playFirstEpisode=playFirstEpisode;
+function playEpisode(seriesId,seasonIndex,episodeIndex){
+ const s=series.find(x=>String(x.id)===String(seriesId));const ep=s?.temporadas?.[seasonIndex]?.episodios?.[episodeIndex];
+ if(!ep){toast("Episódio não encontrado.");return}
+ currentSeries=s;currentEpisode={seasonIndex,episodeIndex};
+ playExternal(ep.video||"",`${s.titulo||s.nome} • ${ep.titulo||"Episódio"}`);
+}
+window.playEpisode=playEpisode;
+function playExternal(url,title){
+ if(!url){toast("Este vídeo ainda não tem um endereço cadastrado.");return}
+ $("videoTitle").textContent=title;
+ $("videoMessage").textContent="O progresso será salvo neste dispositivo enquanto você assiste.";
+ const video=$("videoPlayer");video.pause();video.src=url;video.load();
+ video.play().catch(()=>toast("Toque em reproduzir para iniciar o vídeo."));
+ showPage("watch");
+ const key=currentSeries?.id||title;
+ history=history.filter(x=>x.id!==key);history.unshift({id:key,titulo:title,imagem:currentSeries?.imagem||"",data:Date.now()});history=history.slice(0,40);write("uam_history",history);
+}
+window.playExternal=playExternal;
+function backToDetails(){if(currentSeries)openSeries(currentSeries.id);else showPage("catalog")}
+window.backToDetails=backToDetails;
+function nextEpisode(){
+ if(!currentSeries||!currentEpisode){toast("Não há próximo episódio selecionado.");return}
+ const si=currentEpisode.seasonIndex,ei=currentEpisode.episodeIndex;
+ const eps=currentSeries.temporadas?.[si]?.episodios||[];
+ if(ei+1<eps.length){playEpisode(currentSeries.id,si,ei+1);return}
+ const nextSeason=currentSeries.temporadas?.[si+1]?.episodios||[];
+ if(nextSeason.length){playEpisode(currentSeries.id,si+1,0);return}
+ toast("Este é o último episódio cadastrado.");
+}
+window.nextEpisode=nextEpisode;
+function skip(seconds){const v=$("videoPlayer");if(Number.isFinite(v.duration))v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+seconds))}
+window.skip=skip;
+function changeSpeed(value){$("videoPlayer").playbackRate=Number(value)||1}
+window.changeSpeed=changeSpeed;
+async function pip(){const v=$("videoPlayer");try{if(document.pictureInPictureElement)await document.exitPictureInPicture();else if(v.requestPictureInPicture)await v.requestPictureInPicture();else toast("Picture-in-Picture não é suportado neste navegador.")}catch{toast("Não foi possível abrir Picture-in-Picture.")}}
+window.pip=pip;
+function toggleLock(){locked=!locked;$("videoPlayer").controls=!locked;toast(locked?"Controles do player bloqueados.":"Controles do player liberados.")}
+window.toggleLock=toggleLock;
+function skipIntro(){const sec=Math.max(0,Number($("introSeconds").value)||0);$("videoPlayer").currentTime=sec}
+window.skipIntro=skipIntro;
+function loadSubtitle(input){
+ const file=input.files?.[0];if(!file)return;
+ const video=$("videoPlayer");
+ const url=URL.createObjectURL(file);
+ const track=document.createElement("track");track.kind="subtitles";track.label=file.name;track.srclang="pt";track.src=url;track.default=true;
+ [...video.querySelectorAll("track")].forEach(t=>t.remove());video.appendChild(track);
+ toast("Arquivo de legenda adicionado ao player.");
+}
+window.loadSubtitle=loadSubtitle;
+$("videoPlayer").addEventListener("timeupdate",()=>{
+ if(!currentSeries||!currentEpisode)return;
+ const key=`${currentSeries.id}:${currentEpisode.seasonIndex}:${currentEpisode.episodeIndex}`;
+ progress[key]={time:$("videoPlayer").currentTime,duration:$("videoPlayer").duration||0,updated:Date.now()};
+ write("uam_progress",progress);
+});
+function toggleFavorite(id){
+ id=String(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];write("uam_favorites",favorites);
+ toast(favorites.includes(id)?"Adicionado à Minha lista.":"Removido da Minha lista.");
+ if(currentSeries)openSeries(currentSeries.id);paintHomeFavorites();paintFavorites();
+}
+window.toggleFavorite=toggleFavorite;
+function paintFavorites(){
+ const items=series.filter(s=>favorites.includes(String(s.id)));
+ $("favoritesGrid").innerHTML=items.map(s=>card(s,`openSeries('${safe(s.id)}')`)).join("")||'<p class="empty">Você ainda não favoritou nenhum título.</p>';
+}
+function paintHistory(){
+ $("historyGrid").innerHTML=history.map(h=>card(h,`openSeries('${safe(h.id)}')`,"▶",new Date(h.data).toLocaleDateString("pt-BR"))).join("")||'<p class="empty">Seu histórico está vazio.</p>';
+}
+function paintContinue(){
+ const entries=Object.entries(progress).filter(([,p])=>p.time>5&&(!p.duration||p.time<p.duration-5)).sort((a,b)=>b[1].updated-a[1].updated).slice(0,6);
+ const items=entries.map(([key,p])=>{const id=key.split(":")[0];return series.find(s=>String(s.id)===id)}).filter(Boolean);
+ const html=items.map(s=>card(s,`openSeries('${safe(s.id)}')`,"▶","Você tem um episódio em andamento")).join("")||'<p class="empty">Quando você começar a assistir, seus títulos aparecerão aqui.</p>';
+ $("continueGrid").innerHTML=html;$("continuePageGrid").innerHTML=html;
+}
+function searchTitles(value){
+ const q=String(value||"").trim().toLowerCase();if(!q)return;
+ $("catalogSearch").value=value;showPage("catalog");paintCatalog();
+}
+window.searchTitles=searchTitles;
+function paintProfile(){
+ $("profileAvatar").textContent=profile.avatar||"🦋";$("profileName").textContent=profile.name||"Meu perfil";
+ $("nameInput").value=profile.name||"";$("miraculousInput").value=profile.miraculous||"Joaninha";$("themeInput").value=profile.theme||"dark";
+ document.body.classList.toggle("light",profile.theme==="light");
+ document.documentElement.style.setProperty("--accent",profile.accent||"#b65cff");
+ const avatars=["🦋","🐞","🐈‍⬛","🐝","🦊","🦚","🐼","🐰","🐉","✨","🌙","💜"];
+ $("avatarOptions").innerHTML=avatars.map(a=>`<button class="avatar-choice ${profile.avatar===a?"selected":""}" onclick="chooseAvatar('${a}')" aria-label="Escolher avatar ${a}">${a}</button>`).join("");
+ const colors=["#b65cff","#ef62d2","#e7bd58","#43c9d5","#65cf91","#ee6c83","#7a91ff"];
+ $("colorOptions").innerHTML=colors.map(c=>`<button class="color-choice ${profile.accent===c?"selected":""}" style="background:${c}" onclick="chooseAccent('${c}')" aria-label="Escolher cor"></button>`).join("");
+ $("accountStatus").textContent=currentUser?`Conectado: ${currentUser.email||"conta Google"}`:"Perfil salvo neste dispositivo";
+}
+window.paintProfile=paintProfile;
+function saveProfile(){
+ profile.name=$("nameInput").value.trim().slice(0,28)||"Meu perfil";
+ profile.miraculous=$("miraculousInput").value;profile.theme=$("themeInput").value;
+ write("uam_profile",profile);paintProfile();toast("Perfil atualizado.");
+}
+window.saveProfile=saveProfile;
+function chooseAvatar(a){profile.avatar=a;write("uam_profile",profile);paintProfile();toast("Avatar atualizado.")}
+window.chooseAvatar=chooseAvatar;
+function chooseAccent(c){profile.accent=c;write("uam_profile",profile);paintProfile();toast("Cor de destaque atualizada.")}
+window.chooseAccent=chooseAccent;
+function setTheme(theme){profile.theme=theme;write("uam_profile",profile);document.body.classList.toggle("light",theme==="light");paintProfile();toast("Tema atualizado.")}
+window.setTheme=setTheme;
+function setPin(){
+ const existing=localPin;
+ const value=prompt(existing?"Digite o PIN atual para alterar ou remover:":"Crie um PIN de 4 a 8 números:");
+ if(value===null)return;
+ if(existing&&value!==existing){toast("PIN atual incorreto.");return}
+ const next=prompt("Digite o novo PIN (deixe vazio para remover):");
+ if(next===null)return;
+ if(next&&!/^\d{4,8}$/.test(next)){toast("O PIN deve ter de 4 a 8 números.");return}
+ localPin=next||null;write("uam_parent_pin",localPin);toast(localPin?"PIN salvo neste dispositivo.":"PIN removido.");
+}
+window.setPin=setPin;
+function exportData(){
+ const data={profile,favorites,history,progress,series,tutorials,participants,spoilers,houseMembers};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="uam-plus-dados.json";a.click();URL.revokeObjectURL(url);
+}
+window.exportData=exportData;
+function clearHistory(){if(!confirm("Deseja limpar seu histórico deste dispositivo?"))return;history=[];write("uam_history",history);paintHistory();toast("Histórico limpo.")}
+window.clearHistory=clearHistory;
+
+function paintHouseMembers(){
+ $("houseMemberGrid").innerHTML=houseMembers.map(m=>card({id:m.id,nome:"Membro da House",imagem:m.imagem,descricao:"Participante do desafio"},`toast('Este membro faz parte do desafio da House.')`,"👤","Membro da House")).join("")||'<p class="empty">Os membros da House serão exibidos aqui depois do cadastro.</p>';
+}
+function startHouseGame(){
+ if(houseMembers.length<2){$("houseGame").innerHTML='<div class="empty">O desafio precisa de pelo menos dois membros cadastrados, com foto e nome/resposta.</div>';return}
+ const pool=houseMembers.filter(m=>m.imagem&&m.resposta);
+ if(pool.length<2){$("houseGame").innerHTML='<div class="empty">Cadastre pelo menos duas fotos com a resposta correta para começar.</div>';return}
+ houseCurrent=pool[Math.floor(Math.random()*pool.length)];houseRound++;
+ const choices=pool.filter(m=>m.id!==houseCurrent.id).sort(()=>Math.random()-.5).slice(0,3);
+ const options=[houseCurrent,...choices].sort(()=>Math.random()-.5);
+ $("houseGame").innerHTML=`<img class="house-photo" src="${safe(houseCurrent.imagem)}" alt="Quem é este membro da House?"><h3>Quem é essa pessoa?</h3><p class="sub">Escolha a resposta que você acha correta.</p><div class="house-options">${options.map(m=>`<button class="btn secondary" onclick="guessHouse('${safe(m.id)}')">${safe(m.resposta)}</button>`).join("")}</div><p id="houseFeedback" class="sub" style="margin-top:14px">Observe a foto com atenção!</p>`;
+ $("houseScore").textContent=houseScore;$("houseRound").textContent=houseRound;
+}
+window.startHouseGame=startHouseGame;
+function guessHouse(id){
+ if(!houseCurrent)return;
+ const correct=String(id)===String(houseCurrent.id);
+ if(correct){houseScore++;$("houseFeedback").textContent="Acertou! Você conhece a House!";$("houseFeedback").style.color="var(--success)";}
+ else{$("houseFeedback").textContent=`Não foi dessa vez! A resposta era ${houseCurrent.resposta}.`;$("houseFeedback").style.color="var(--gold)";}
+ $("houseScore").textContent=houseScore;
+ document.querySelectorAll(".house-options button").forEach(b=>b.disabled=true);
+}
+window.guessHouse=guessHouse;
+
+function isAdmin(){return !!currentUser&&ADMIN_UIDS.includes(currentUser.uid)}
+function paintAdmin(){
+ const allowed=isAdmin();$("adminGate").classList.toggle("hidden",allowed);$("adminContent").classList.toggle("hidden",!allowed);
+ if(!allowed)return;
+ const all=[...series.map(x=>({...x,_type:"series"})),...tutorials.map(x=>({...x,_type:"tutorials"})),...participants.map(x=>({...x,_type:"participants"})),...spoilers.map(x=>({...x,_type:"spoilers"})),...houseMembers.map(x=>({...x,_type:"house"}))];
+ $("adminItems").innerHTML=all.map(x=>`<div class="episode"><div><b>${safe(x.titulo||x.nome||x.resposta||"Item")}</b><div class="sub">${safe(x._type)}</div></div><button class="btn danger small" onclick="removeAdminItem('${safe(x._type)}','${safe(x.id)}')">Excluir</button></div>`).join("")||'<p class="empty">Nenhum item cadastrado.</p>';
+}
+window.paintAdmin=paintAdmin;
+async function addAdminItem(){
+ if(!isAdmin()){toast("Acesso administrativo não autorizado.");return}
+ const type=$("adminType").value,title=$("adminTitle").value.trim(),image=$("adminImage").value.trim(),description=$("adminDescription").value.trim(),video=$("adminVideo").value.trim(),year=$("adminYear").value.trim(),answer=$("adminAnswer").value.trim(),options=$("adminOptions").value.trim();
+ if(!title&&!answer){toast("Informe pelo menos um nome ou título.");return}
+ const item={id:uid(),titulo:title||answer,nome:title||answer,imagem:image,descricao:description,categoria:description,video,ano:year,resposta:answer||title,opcoes:options?options.split(",").map(x=>x.trim()).filter(Boolean):[],criadoEm:Date.now()};
+ const map={series:"uam_series",tutorials:"uam_tutorials",participants:"uam_participants",spoilers:"uam_spoilers",house:"uam_house_members"};
+ const collectionName=map[type];
+ if(type==="series"){item.tipo="Série";item.temporadas=[]}
+ const current=read(collectionName,type==="series"?defaultSeries:[]);
+ if(firebaseReady&&db){
+  try{
+   const cloudNames={series:"series",tutorials:"tutorials",participants:"participants",spoilers:"spoilers",house:"houseMembers"};
+   const cloudRef=await addDoc(collection(db,cloudNames[type]),{...item,createdAt:serverTimestamp()});
+   item.id=cloudRef.id;item._cloud=true;
+  }catch(err){console.warn("Falha ao salvar no Firestore; mantendo cópia local.",err);toast("Não foi possível sincronizar com a nuvem. O item será salvo apenas neste navegador.")}
+ }
+ current.push(item);write(collectionName,current);
+ if(type==="series")series=current;
+ if(type==="tutorials")tutorials=current;
+ if(type==="participants")participants=current;
+ if(type==="spoilers")spoilers=current;
+ if(type==="house")houseMembers=current;
+ ["adminTitle","adminImage","adminDescription","adminVideo","adminYear","adminAnswer","adminOptions"].forEach(id=>$(id).value="");
+ renderAll();paintAdmin();toast("Item cadastrado neste navegador.");
+}
+window.addAdminItem=addAdminItem;
+async function removeAdminItem(type,id){
+ if(!isAdmin()){toast("Acesso não autorizado.");return}
+ const map={series:"uam_series",tutorials:"uam_tutorials",participants:"uam_participants",spoilers:"uam_spoilers",house:"uam_house_members"};
+ const key=map[type];let list=read(key,[]);
+ const target=list.find(x=>String(x.id)===String(id));
+ if(target?._cloud&&db){
+  const cloudNames={series:"series",tutorials:"tutorials",participants:"participants",spoilers:"spoilers",house:"houseMembers"};
+  try{await deleteDoc(doc(db,cloudNames[type],String(id)))}catch(err){console.warn(err);toast("Não foi possível excluir da nuvem.");return}
+ }
+ list=list.filter(x=>String(x.id)!==String(id));write(key,list);
+ if(type==="series")series=list;if(type==="tutorials")tutorials=list;if(type==="participants")participants=list;if(type==="spoilers")spoilers=list;if(type==="house")houseMembers=list;
+ renderAll();paintAdmin();toast("Item excluído deste navegador.");
+}
+window.removeAdminItem=removeAdminItem;
+
+async function signInGoogle(){
+ if(!auth){toast("Firebase não está configurado.");return}
+ try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(err){console.error(err);toast("Não foi possível entrar com Google. Verifique a configuração de Authentication.")}
+}
+window.signInGoogle=signInGoogle;
+async function signOutUser(){if(!auth)return;try{await signOut(auth);toast("Sessão encerrada.")}catch{toast("Não foi possível sair da conta.")}}
+window.signOutUser=signOutUser;
+if(auth){
+ onAuthStateChanged(auth,user=>{
+  currentUser=user;paintProfile();
+  if(user&&isAdmin())showAdminLink();
+  else hideAdminLink();
+  loadCloudData();
+ });
+}
+function showAdminLink(){
+ let btn=$("adminNavButton");if(!btn){btn=document.createElement("button");btn.id="adminNavButton";btn.textContent="⚙ Administração";btn.onclick=()=>showPage("admin");document.querySelector(".nav").appendChild(btn)}
+}
+function hideAdminLink(){$("adminNavButton")?.remove()}
+
+
+
+async function loadCloudData(){
+ if(!db)return;
+ const specs=[
+  ["series","series","uam_series",defaultSeries],
+  ["tutorials","tutorials","uam_tutorials",[]],
+  ["participants","participants","uam_participants",[]],
+  ["spoilers","spoilers","uam_spoilers",[]],
+  ["houseMembers","houseMembers","uam_house_members",[]]
+ ];
+ for(const [collectionName,localName,key,fallback] of specs){
+  try{
+   const snap=await getDocs(collection(db,collectionName));
+   if(!snap.empty){
+    const rows=snap.docs.map(d=>({...d.data(),id:d.id,_cloud:true}));
+    write(key,rows);
+    if(localName==="series")series=rows;
+    if(localName==="tutorials")tutorials=rows;
+    if(localName==="participants")participants=rows;
+    if(localName==="spoilers")spoilers=rows;
+    if(localName==="houseMembers")houseMembers=rows;
+   }else if(!read(key,fallback).length&&fallback.length){
+    write(key,fallback);
+   }
+  }catch(err){
+   console.warn(`Coleção ${collectionName} indisponível; usando dados locais.`,err);
+  }
+ }
+ renderAll();
+}
+
+function renderAll(){
+ fillYears();paintCatalog();paintHome();paintTutorials();paintParticipants();paintSpoilers();paintProjects();paintHouseMembers();paintProfile();
+}
+function loadLocalData(){
+ series=read("uam_series",defaultSeries);
+ if(!series.length)series=defaultSeries;
+ tutorials=read("uam_tutorials",[]);
+ participants=read("uam_participants",[]);
+ spoilers=read("uam_spoilers",[]);
+ houseMembers=read("uam_house_members",[]);
+ favorites=read("uam_favorites",[]);
+ history=read("uam_history",[]);
+ progress=read("uam_progress",{});
+ profile=read("uam_profile",profile);
+}
+loadLocalData();
+renderAll();
+$("videoPlayer").addEventListener("ended",()=>{if(currentEpisode)nextEpisode()});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
