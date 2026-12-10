@@ -762,5 +762,172 @@ renderAll();
 $("videoPlayer").addEventListener("ended",()=>{if(currentEpisode)nextEpisode()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
 </script>
+
+
+<!-- UAM+ YOUTUBE PLAYER E EPISÓDIOS -->
+<section id="uam-episodios">
+  <h2>Uma Aventura Milagrosa</h2>
+  <div id="uam-temporadas"></div>
+  <div id="uam-player" style="display:none">
+    <h3 id="uam-titulo-player"></h3>
+    <div style="position:relative;padding-bottom:56.25%;height:0">
+      <iframe id="uam-youtube"
+        style="position:absolute;inset:0;width:100%;height:100%;border:0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <button onclick="uamFecharPlayer()">Fechar episódio</button>
+  </div>
+</section>
+
+<script>
+(function () {
+  const CHAVE = "uam_episodios_v1";
+
+  const episodioInicial = {
+    id: "uam-s1e1",
+    titulo: "EPISÓDIO 1 — O DESPERTAR DOS MIRACULOUS",
+    temporada: 1,
+    numero: 1,
+    youtube: "https://youtu.be/T0TG8c4_lj4"
+  };
+
+  function carregar() {
+    try {
+      return JSON.parse(localStorage.getItem(CHAVE)) || [];
+    } catch {
+      return [];
+    }
+  }
+
+  function salvar(lista) {
+    localStorage.setItem(CHAVE, JSON.stringify(lista));
+  }
+
+  function cadastrarInicial() {
+    const lista = carregar();
+
+    if (!lista.some(ep => ep.id === episodioInicial.id)) {
+      lista.push(episodioInicial);
+      salvar(lista);
+    }
+  }
+
+  function idYoutube(url) {
+    try {
+      const u = new URL(url);
+
+      if (u.hostname.includes("youtu.be")) {
+        return u.pathname.slice(1);
+      }
+
+      if (u.hostname.includes("youtube.com")) {
+        if (u.pathname === "/watch") {
+          return u.searchParams.get("v");
+        }
+
+        const partes = u.pathname.split("/");
+        if (["embed", "shorts"].includes(partes[1])) {
+          return partes[2];
+        }
+      }
+    } catch {}
+
+    return null;
+  }
+
+  window.uamReproduzir = function (id, titulo) {
+    const episodio = carregar().find(ep => ep.id === id);
+    if (!episodio) return alert("Episódio não encontrado.");
+
+    const videoId = idYoutube(episodio.youtube);
+    if (!videoId) return alert("Link do YouTube inválido.");
+
+    document.getElementById("uam-titulo-player").textContent =
+      episodio.titulo;
+
+    document.getElementById("uam-youtube").src =
+      "https://www.youtube.com/embed/" +
+      encodeURIComponent(videoId) +
+      "?autoplay=1&rel=0&playsinline=1";
+
+    document.getElementById("uam-player").style.display = "block";
+    document.getElementById("uam-player").scrollIntoView({
+      behavior: "smooth"
+    });
+  };
+
+  window.uamFecharPlayer = function () {
+    document.getElementById("uam-youtube").src = "";
+    document.getElementById("uam-player").style.display = "none";
+  };
+
+  window.uamCadastrarEpisodio = function (
+    titulo, temporada, numero, link
+  ) {
+    const videoId = idYoutube(link);
+
+    if (!titulo || !videoId || !Number.isInteger(Number(temporada)) ||
+        !Number.isInteger(Number(numero)) ||
+        Number(temporada) < 1 || Number(numero) < 1) {
+      return alert("Confira o título, temporada, número e link.");
+    }
+
+    const lista = carregar();
+    const id = `uam-s${Number(temporada)}e${Number(numero)}`;
+
+    if (lista.some(ep => ep.id === id)) {
+      return alert("Esse episódio já está cadastrado.");
+    }
+
+    lista.push({
+      id,
+      titulo,
+      temporada: Number(temporada),
+      numero: Number(numero),
+      youtube: link
+    });
+
+    salvar(lista);
+    renderizar();
+    alert("Episódio cadastrado!");
+  };
+
+  function renderizar() {
+    const lista = carregar();
+    const area = document.getElementById("uam-temporadas");
+    area.innerHTML = "";
+
+    const temporadas = [...new Set(
+      lista.map(ep => ep.temporada)
+    )].sort((a, b) => a - b);
+
+    temporadas.forEach(numero => {
+      const bloco = document.createElement("div");
+      const titulo = document.createElement("h3");
+      titulo.textContent = "Temporada " + numero;
+      bloco.appendChild(titulo);
+
+      lista
+        .filter(ep => ep.temporada === numero)
+        .sort((a, b) => a.numero - b.numero)
+        .forEach(ep => {
+          const botao = document.createElement("button");
+          botao.textContent = ep.numero + " - " + ep.titulo;
+          botao.onclick = () => uamReproduzir(ep.id);
+          bloco.appendChild(botao);
+        });
+
+      area.appendChild(bloco);
+    });
+  }
+
+  cadastrarInicial();
+  renderizar();
+
+  window.uamAtualizarEpisodios = renderizar;
+})();
+</script>
 </body>
 </html>
