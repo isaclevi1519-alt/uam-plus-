@@ -762,7 +762,7 @@ renderAll();
 $("videoPlayer").addEventListener("ended",()=>{if(currentEpisode)nextEpisode()});
 document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()});
 </script>
-
+</script>
 
 <!-- UAM+ YOUTUBE PLAYER E EPISÓDIOS -->
 <section id="uam-episodios">
@@ -929,5 +929,6 @@ document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal()
   window.uamAtualizarEpisodios = renderizar;
 })();
 </script>
+
 </body>
 </html>
